@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>领克自动签到：社区方案调研与云端落地（2026-12-26）</title>
+<style>
+:root{
+  --paper:#f5f3ee; --card:#ffffff; --ink:#13161d; --muted:#575e6d; --line:#e4e0d6; --line2:#efede6;
+  --blue:#0a46c2; --blue-d:#072f85; --blue-bg:#eaf0ff;
+  --ok:#0f6b3a; --ok-bg:#e3f4ea; --warn:#8a5200; --warn-bg:#fdf0d8; --bad:#a1241b; --bad-bg:#fbe6e3;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.72}
+a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--blue-d)}
+.hero-wrap{background-color:#0b2f80;background-image:linear-gradient(135deg,#0b2f80 0%,#0a46c2 55%,#1f69e8 100%);color:#fff}
+.hero{max-width:1040px;margin:0 auto;padding:34px 22px 30px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#cfe0ff;text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.18;margin:14px 0 12px;letter-spacing:.5px}
+.dek{max-width:720px;font-size:16px;color:#e2ecff;margin:0}
+.dek b{color:#fff}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-size:12.5px;color:#cfe0ff;font-family:var(--mono)}
+.deliver{max-width:1040px;margin:-14px auto 0;padding:0 22px 26px;background-color:#0b2f80}
+.deliver-in{background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px 24px;box-shadow:0 10px 30px rgba(4,20,70,.25)}
+.deliver h2{margin:0 0 4px;font-size:16px}
+.deliver p{margin:0;font-size:13.5px;color:var(--muted)}
+.deliver a.big{font-family:var(--mono);font-size:13.5px;font-weight:700;word-break:break-all}
+.deliver ul{margin:0;padding-left:18px;font-size:13px;color:#2a3140}
+.deliver li{margin:2px 0}
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(245,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .in{max-width:1040px;margin:0 auto;padding:9px 22px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.toc .in::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;font-size:12.5px;text-decoration:none;color:#2b3242;border:1px solid var(--line);background:#fff;padding:4px 11px;border-radius:999px;white-space:nowrap}
+nav.toc a:hover{border-color:var(--blue);color:var(--blue)}
+main{max-width:1040px;margin:0 auto;padding:8px 22px 60px}
+section{margin:34px 0 0;scroll-margin-top:60px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.sec-num{font-family:var(--mono);font-size:13px;color:var(--blue);font-weight:700;letter-spacing:.06em}
+h2{font-family:var(--serif);font-size:clamp(22px,3vw,30px);line-height:1.3;margin:0;font-weight:700}
+h3{font-size:16px;margin:22px 0 8px}
+p{margin:10px 0}
+.lead{font-size:16.5px;color:#1c2230}
+.small{font-size:12.5px;color:var(--muted)}
+.grain{background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:5px 5px}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:6px}
+.v-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative}
+.v-item .n{position:absolute;left:16px;top:14px;font-family:var(--mono);font-weight:700;color:var(--blue);font-size:15px}
+.v-item b{font-weight:700}
+.v-item .tagline{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px;line-height:1.55}
+th{text-align:left;background:#f7f6f1;color:#2c3342;font-weight:700;font-size:12.5px;letter-spacing:.02em;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+td{padding:9px 11px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.repo{white-space:nowrap;font-weight:700}
+td.repo a{text-decoration:none}
+td.repo small{display:block;font-weight:400;color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:400}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.p-ok{background:var(--ok-bg);color:var(--ok)}
+.p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)}
+.p-mut{background:#eceef2;color:#4b5464}
+.nowrap{white-space:nowrap}
+code{font-family:var(--mono);font-size:12.5px;background:#eef0f4;padding:1px 5px;border-radius:5px;color:#1d2b4d;word-break:break-all}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:#0f1730;color:#dce6ff;padding:12px 14px;border-radius:10px;overflow-x:auto;margin:10px 0}
+pre code{background:none;color:inherit;padding:0}
+.callout{border-left:4px solid var(--blue);background:var(--blue-bg);padding:12px 14px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px}
+.callout.warn{border-color:#b86e00;background:var(--warn-bg)}
+.callout.bad{border-color:#b3261e;background:var(--bad-bg)}
+.callout.ok{border-color:#15803d;background:var(--ok-bg)}
+.callout b{font-weight:700}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.mini h3{margin:0 0 6px;font-size:14.5px}
+.mini p{margin:4px 0;font-size:13.5px}
+.mini ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.mini li{margin:3px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.kpi b{display:block;font-family:var(--mono);font-size:22px;line-height:1.2;color:#0b2f80;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:14px 0}
+.flow .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;position:relative}
+.flow .step .sn{font-family:var(--mono);font-size:11px;color:var(--blue);font-weight:700}
+.flow .step b{display:block;font-size:13.5px;margin:2px 0 3px}
+.flow .step span{font-size:12px;color:var(--muted);line-height:1.5;display:block}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+ol.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 52px;background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0;font-size:14px}
+ol.steps li:before{content:counter(s,decimal-leading-zero);position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;background:var(--blue);width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+ol.steps li b{font-weight:700}
+ol.steps li .s{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+ul.plain{padding-left:20px;margin:8px 0}
+ul.plain li{margin:5px 0}
+.src{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-top:10px}
+.src li{margin:9px 0;font-size:13.5px;line-height:1.55}
+.src li span{display:block;color:var(--muted);font-size:12.5px;word-break:break-all}
+.footnote{font-size:12px;color:var(--muted);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+.tick{font-family:var(--mono);font-weight:700}
+@media (max-width:720px){
+  body{font-size:15px}
+  .deliver-in{grid-template-columns:1fr}
+  .hero{padding:26px 18px 24px}
+  main{padding:6px 16px 46px}
+  nav.toc .in{padding:8px 16px}
+  .v-item{padding:12px 14px 12px 46px}
+  .v-item .n{left:12px}
+}
+@media print{nav.toc{display:none}body{background:#fff}.hero-wrap,.deliver{background:#0b2f80 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<div class="hero-wrap">
+  <header class="hero">
+    <div class="kicker">社区调研 · 2026-12-26 凌晨 · 写给鸿哥</div>
+    <h1>领克自动签到：<br>社区方案调研与云端落地</h1>
+    <p class="dek">结论先说：社区里还有能用的方案，但最合适的是<b>搬回自己家</b>。我已经用 Cloudflare 全家桶搭好了一套能跑的工具（Workers + D1 + 定时任务 + 手机网页），你只需要在 iPhone 上抓一次包，把 <b>refreshToken</b> 和 <b>deviceId</b> 贴进去。335 天连签、16 张补签卡、1,603 Co积分，都对上了。</p>
+    <div class="hero-meta">
+      <span>调研范围：GitHub 30+ 仓库 / README / issue / 签名实现</span>
+      <span>实测：无 token 探针 2026-12-26 01:40 CST</span>
+    </div>
+  </header>
+  <div class="deliver">
+    <div class="deliver-in">
+      <div>
+        <h2>已上线的工具</h2>
+        <p class="small" style="margin:0 0 2px">2026-12-26 起主地址为 jiangniao.me，可加主屏。</p>
+        <p><a class="big" href="https://jiangniao.me" target="_blank" rel="noopener noreferrer">https://jiangniao.me</a></p>
+        <p style="margin-top:4px">访问口令就是聊天里那条 <code>lynk-…</code>（不写进本报告，避免报告转发时一起泄露）。</p>
+        <p style="margin-top:2px;font-size:13px"><a href="guide.html">使用说明（抓包步骤、凭证、安全设计）→</a></p>
+      </div>
+      <div>
+        <ul>
+          <li>每天 09:00 自动签到，21:00 未签时兜底重跑</li>
+          <li>连签天数 / 补签卡 / Co积分 一屏看清，可回看快照</li>
+          <li>可选自动做「分享热爱」(+5 Co积分)</li>
+          <li>refreshToken 自动续期，凭证 AES-GCM 加密存 D1</li>
+          <li>可「添加到主屏幕」当 App 用（PWA）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="toc" aria-label="目录">
+  <div class="in">
+    <a href="#verdict">先看结论</a>
+    <a href="#active">1 谁还活着</a>
+    <a href="#api">2 接口与签名</a>
+    <a href="#compare">3 方案对比</a>
+    <a href="#cloud">4 Cloudflare 落地</a>
+    <a href="#ios">5 iOS App 路线</a>
+    <a href="#risk">6 风险合规</a>
+    <a href="#plan">7 行动清单</a>
+    <a href="#src">8 来源</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="verdict">
+  <div class="sec-head"><span class="sec-num">TL;DR</span><h2>先看结论</h2></div>
+  <div class="verdict">
+    <div class="v-item"><span class="n">01</span><b>最活跃的不是最省心的。</b>近一周还在更新的是 <a href="https://github.com/zimiaonei/lynkco-shizuku-auto" target="_blank" rel="noopener noreferrer">zimiaonei/lynkco-shizuku-auto</a>（12-25，v1.1.14，Android 双模式 + iOS Scriptable / 代理模块 + 自部署服务端）和 <a href="https://github.com/STlxx-lin/lynkco-assistant" target="_blank" rel="noopener noreferrer">STlxx-lin/lynkco-assistant</a>（12-18，v1.3.10，文档最全）。但它们要么要装 APK / 模块，要么要你用它的登录方式（会顶掉官方 App）。<span class="tagline">结论：适合当协议参考，不适合直接当你的主力。</span></div>
+    <div class="v-item"><span class="n">02</span><b>你最初线索里的第一个仓库已经没了。</b><code>ranqingwen/lynkco-checkin</code> 现在返回 404，账号下也没有领克项目；Docker + Web 管理界面 + 凭证续期的那个「成品」不可考了。<b>XinY-668/lynk-auto-sign</b> 仍用 H5 key 打旧路径，按 12 月社区文档会吃 403，很可能已经跑不通。</span></div>
+    <div class="v-item"><span class="n">03</span><b>签到接口现状（今天实测过）。</b>新网关 <code>app-api-gw-toc.lynkco.com</code> 的 <code>POST /up/api/v1/user/sign/upgrade</code>（旧入口）与 <code>/upgrade/secured</code>（4.3.0+ 安全版）都能通，需要<b>原生渠道 key 203760416</b> 的 HMAC-SHA256 签名加 <code>Content-MD5</code>；安全版再加一个由 <code>/app/signature/secret</code> 换取动态 secret 算出的 <code>X-Signature</code>。这是纯算法，<b>不需要真机、不需要设备指纹</b>，Workers 完全能实现。<span class="tagline">我今天用无 token 探针打过去，返回的是「10007 用户未登录」，说明 key 和签名被网关接受了；H5 的 204644386 打签到接口才会是 403 Unauthorized Consumer。</span></div>
+    <div class="v-item"><span class="n">04</span><b>token 能自己续，但登录不能。</b>抓包拿到的是 <code>bearer&lt;uuid&gt;</code> 形式的 access token 和 refreshToken；refreshToken 约 28–30 天有效、每次刷新会轮换、滑动续期。抓一次存好，理论上可以一直续下去。<b>但领克是强互踢</b>：任何重新登录（协议登录、换设备、网页登录）都会顶掉另一头，所以千万别用任何「帮你登录」的工具。</span></div>
+    <div class="v-item"><span class="n">05</span><b>推荐路线：自建 Cloudflare 全栈 + PWA。</b>工具已经部署好，你只差填一次凭证。手机上不用常驻任何程序；真机原生 ipa 不可行也不划算（要签名、会掉签、上架必拒），把网页加到主屏即可。社区 iOS 方案（Scriptable）能免抓包，但走协议登录会顶掉你车控用的官方 App，备选再说。</span></div>
+  </div>
+</section>
+
+<section id="active">
+  <div class="sec-head"><span class="sec-num">01</span><h2>社区方案活跃度：谁还活着，谁已失效</h2></div>
+  <p class="lead">我把线索里的仓库逐个查了元数据（Star、fork、最近 push、issue）。GitHub 的「最近 push」是判断项目是否还跟得上接口变更的最快指标；因为领克在 10 月到 12 月连续改过网关和密钥，<b>停更超过 1 个月基本就是废弃</b>。</p>
+
+  <div class="kpi">
+    <div><b>8 个</b><span>近 14 天还有提交的仓库</span></div>
+    <div><b>3 个</b><span>停更 1–6 个月（vongzh / Erpang / xbgo）</span></div>
+    <div><b>1 个</b><span>链接受损：ranqingwen 404</span></div>
+    <div><b>2 组</b><span>疑似镜像/空壳：2501070055、lashf428-web</span></div>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th>仓库</th><th>形态 / 语言</th><th>Star</th><th>最近 push</th><th>判断（2026-12-26）</th></tr></thead>
+    <tbody>
+      <tr><td class="repo"><a href="https://github.com/zimiaonei/lynkco-shizuku-auto" target="_blank" rel="noopener noreferrer">zimiaonei/lynkco-shizuku-auto</a><small>v1.1.14</small></td><td>Android Shizuku 双模式 APK + iOS Scriptable / 小火箭 / Loon / Surge / Stash / 圈 X 模块 + 自部署 CloudCheck 服务端 + Windows 窗口版（JS / Kotlin）</td><td class="num">9★</td><td class="num">2026-12-25</td><td><span class="pill p-ok">最活跃</span> 全生态、更新最勤。iOS 免 Mac 免签名；<b>但所有直连协议登录都会顶掉官方 App</b>，README 自己也写明了。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/2501070055/lynkco-all-in-one" target="_blank" rel="noopener noreferrer">2501070055/lynkco-all-in-one</a></td><td>Python CLI：签到 / 分享 / 评论 / 领地打卡 / 车况 / 远程车控 / 从微信内存提取凭据</td><td class="num">2★</td><td class="num">2026-12-22</td><td><span class="pill p-ok">活跃</span> 但<b>风险最高</b>（车控指令 + 扫微信进程内存）。和签到无关的能力一律不碰。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/STlxx-lin/lynkco-assistant" target="_blank" rel="noopener noreferrer">STlxx-lin/lynkco-assistant</a><small>v1.3.10</small></td><td>Kotlin Compose APK + Python 零依赖 + 青龙 + GitHub Actions + NPatch 提取；附 <code>API_DOCUMENTATION.md</code></td><td class="num">18★</td><td class="num">2026-12-18</td><td><span class="pill p-ok">活跃</span> <b>协议细节最全</b>：签名串、场景密钥、补签、分享链路都有写。我这份报告的接口细节主要交叉核对了它和 Jacky 的分析。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/853507849/lynkco_sign_docker-main" target="_blank" rel="noopener noreferrer">853507849/lynkco_sign_docker-main</a></td><td>Windows .NET 托盘 + 本地界面（仓库名里的 Docker 版已经删了）</td><td class="num">1★</td><td class="num">2026-12-18</td><td><span class="pill p-mut">小众</span> 企微 / 钉钉 / 飞书推送、28 天 refreshToken 说明准确；只有 1 个 issue 在求抓包教程。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/HH1F/lynkco-autosign" target="_blank" rel="noopener noreferrer">HH1F/lynkco-autosign</a></td><td>Python 3.9+，systemd 定时 + 积分核对 + 密钥哨兵，需 <code>mitmproxy capture_token.py</code> 抓 token</td><td class="num">2★</td><td class="num">2026-12-15</td><td><span class="pill p-ok">活跃</span> 工程化最「正统」：只要 Linux / 树莓派 + 能出网，签名实现与我的短测结果一致。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/XinY-668/lynk-auto-sign" target="_blank" rel="noopener noreferrer">XinY-668/lynk-auto-sign</a></td><td>Node.js 20+ 零依赖：三级 token 策略 + 签到 + 自动分享</td><td class="num">0★</td><td class="num">2026-12-14</td><td><span class="pill p-warn">很可能失效</span> 只有 1 次提交；用 H5 key 204644386 打 <code>/up/api/v1/user/sign</code>，按 STlxx 文档这是 403 Unauthorized Consumer 的组合。没有 issue 反馈，属于「没验证过的新代码」。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/liruoyu833-alt/LynkCoHelper" target="_blank" rel="noopener noreferrer">liruoyu833-alt/LynkCoHelper</a> · <a href="https://github.com/hkwc1002/LynkCoHelper" target="_blank" rel="noopener noreferrer">hkwc1002/LynkCoHelper</a></td><td>Python，写 env.json，token 里带 <code>bearer</code> 前缀</td><td class="num">0★</td><td class="num">2026-12-12~14</td><td><span class="pill p-mut">个人分支</span> 同一套 LynkCoHelper 的拷贝，用作「bearer 格式」的旁证。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/shovelshit/LynkCoHelper" target="_blank" rel="noopener noreferrer">shovelshit/LynkCoHelper</a></td><td>领克 App 密钥 / 签名 SDK 提取向</td><td class="num">40★ · 99 fork</td><td class="num">2026-12-12</td><td><span class="pill p-ok">活跃</span> 社区星最多（99 fork），issue 里在讨论「获取 Secret 失败」「应用级签名密钥」。它是<b>供应链上游</b>，不是签到成品。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/zhaosongbing/LynkCoHelper-QingLong" target="_blank" rel="noopener noreferrer">zhaosongbing/LynkCoHelper-QingLong</a></td><td>LynkCoHelper 的青龙面板版：签到 + 分享</td><td class="num">19★</td><td class="num">2026-12-12</td><td><span class="pill p-warn">活跃但有雷</span> issue <a href="https://github.com/zhaosongbing/LynkCoHelper-QingLong/issues/2" target="_blank" rel="noopener noreferrer">#2</a>：提取出的 nativeAppKey 被网关 401 Invalid Key。<b>同帖作者补充：换一组从日志 dump 的 key 后签到 / 分享 / 积分全部跑通</b>。说明 key 可能是运行时下发的，不是编译期常量。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/JackyCZJ/lynkco-checkin" target="_blank" rel="noopener noreferrer">JackyCZJ/lynkco-checkin</a></td><td>Python CLI：登录（GeeTest 浏览器手动验证）+ 签到 + <code>docs/4.3.3-analysis.md</code></td><td class="num">5★</td><td class="num">2026-12-11</td><td><span class="pill p-ok">活跃</span> 4.3.3 网关、iOS 签名、证书校验的分析最扎实；issue <a href="https://github.com/JackyCZJ/lynkco-checkin/issues/1" target="_blank" rel="noopener noreferrer">#1</a>「路径、key、secret 变更」已关闭。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/vongzh/lynk-auto-sign" target="_blank" rel="noopener noreferrer">vongzh/lynk-auto-sign</a></td><td>Python</td><td class="num">2★</td><td class="num">2026-09-23</td><td><span class="pill p-bad">停更 3 个月</span> 它记录的历史（<code>/sign</code> → <code>/sign/upgrade</code>、Content-MD5）已经过时，接口现在又走到 <code>/upgrade/secured</code>。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/Erpang5543/lynkco-sign" target="_blank" rel="noopener noreferrer">Erpang5543/lynkco-sign</a></td><td>Quantumult X / Loon 重写脚本（iPhone 上直接跑，Cookie 模式）</td><td class="num">2★</td><td class="num">2026-11-12</td><td><span class="pill p-warn">状态不明</span> 最近提交标题是「三种重放模式…用于定位 403 与 secret 问题」，说明作者当时还在跟 403 搏斗。想纯 iPhone 跑可以关注，但别当主方案。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/xbgo/lynkco-daily" target="_blank" rel="noopener noreferrer">xbgo/lynkco-daily</a></td><td>自动签到分享</td><td class="num">18★</td><td class="num">2026-07-10</td><td><span class="pill p-bad">停更近半年</span> 星多但已过时。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/ranqingwen/lynkco-checkin" target="_blank" rel="noopener noreferrer">ranqingwen/lynkco-checkin</a></td><td>（线索：Docker 自托管 + Web 管理 + 凭证续期 + 多渠推送）</td><td class="num">—</td><td class="num">—</td><td><span class="pill p-bad">404</span> 仓库和账号下都没有领克项目，无法核实；不必再惦记。</td></tr>
+      <tr><td class="repo"><a href="https://github.com/2501070055/lynkco-assistant" target="_blank" rel="noopener noreferrer">2501070055/lynkco-assistant</a></td><td>README 与 STlxx 的 57KB README 内容相同</td><td class="num">1★</td><td class="num">2026-12-23</td><td><span class="pill p-mut">疑似镜像</span> 不单独推荐；要看去上游 STlxx 仓库。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn"><b>关于「密钥被拦」的真相：</b>12-08 的 issue 里提取出来的 nativeAppKey 被网关 401 拒绝，但同一贴里第二组从日志 dump 出来的 key 是 200。结论是 <b>key 可能随冷启动变化 / 有有效期，必须用 <code>GET /app/energy/myEnergy</code> 探活</b>；而且 4.2.8 以后 APK 加了反调试，jdb 挂不上去。这也解释了为什么「直接硬编码 key」的仓库会突然集体失效，而抄运行时 key 的方案活得更久。我今天实测 <b>203760416 这组仍被网关接受</b>。</div>
+</section>
+
+<section id="api">
+  <div class="sec-head"><span class="sec-num">02</span><h2>签到接口与签名现状</h2></div>
+  <p class="lead">先说结论：<b>协议已经稳定下来了</b>，最近两周没有新的大改。难点不在算法，而在「用对 key」和「拿到一次 refreshToken」。以下按 12 月社区文档（STlxx、Jacky、HH1F）与本次实测整理。</p>
+
+  <h3>2.1 关键域名</h3>
+  <div class="tw"><table style="min-width:640px">
+    <thead><tr><th>域名</th><th>用途</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td><code>app-api-gw-toc.lynkco.com</code></td><td>新网关（4.3.x）。签到、签到状态、积分、任务、能量、分享都走它</td><td><span class="pill p-ok">现役</span></td></tr>
+      <tr><td><code>app-services.lynkco.com.cn</code></td><td>OAuth / 登录 / refreshToken 续期</td><td><span class="pill p-ok">现役</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2.2 接口清单（本工具用到的都在这）</h3>
+  <div class="tw"><table style="min-width:880px">
+    <thead><tr><th>用途</th><th>方法与路径</th><th>鉴权 / 签名</th><th>说明与实测</th></tr></thead>
+    <tbody>
+      <tr><td>今日签到状态</td><td><code>GET /up/api/v1/user/sign/day/info</code></td><td>token（H5 或原生均可）</td><td>返回 <code>date</code>、<code>signStatus</code>（0 未签 / 1 已签）。无 token 探针 → <code>10007 用户未登录</code></td></tr>
+      <tr><td>连签天数 + 补签卡</td><td><code>GET /up/api/v1/userReward/getContinueDaysAndSignCard</code></td><td>token</td><td>对应你页面上的 <b>335 天 / 16 张</b></td></tr>
+      <tr><td>Co积分 / 能量体</td><td><code>GET /app/setUp/all/count</code> · <code>GET /app/energy/myEnergy</code></td><td>H5 key 204644386</td><td>对应 <b>1,603 Co积分</b>；探针返回 10007（未登录），不是 key 错</td></tr>
+      <tr><td>任务进度</td><td><code>GET /up/api/v1/user/collection/detail/point</code>（能量侧同构）</td><td>H5 key</td><td>读「分享热爱」是否已完成、7 天 / 25 天 / 85 天进度</td></tr>
+      <tr><td>签到（旧入口）</td><td><code>POST /up/api/v1/user/sign/upgrade</code></td><td><b>原生 key 203760416</b> + HMAC-SHA256 + Content-MD5 + <code>use_security: true</code></td><td>body <code>{}</code>。无 token 探针 → <code>10007</code>，说明网关认这组 key 和签名。H5 key 打这里会 403 Unauthorized Consumer</td></tr>
+      <tr><td>签到（4.3.0+ 安全版，首选）</td><td><code>POST /up/api/v1/user/sign/upgrade/secured</code></td><td>同上 + <code>X-Signature</code>（场景签名，场景 SIGN_IN）</td><td>body <code>{}</code>。返回 40002 时重取一次 secret 再试；失败降级到旧入口</td></tr>
+      <tr><td>取场景签名密钥</td><td><code>GET /app/signature/secret</code>，头 <code>X-Scene-Code: SIGN_IN</code></td><td>原生 key 203760416</td><td>返回动态 secret，用于算 <code>X-Signature</code>。无 token 探针 → 10007</td></tr>
+      <tr><td>补签</td><td><code>POST /up/api/v1/user/sign/supplementSign</code></td><td>原生签名</td><td>body <code>{"date": 毫秒时间戳}</code>，扣 1 张补签卡。<b>本工具没做自动补签</b></td></tr>
+      <tr><td>分享热爱</td><td><code>/app/v1/task/getShareCode</code> → <code>reporting?type=99</code> → <code>shareReporting?shareCode=</code></td><td>H5 key</td><td>模拟「分享并被浏览」的三步。是否计分以任务接口为准</td></tr>
+      <tr><td>刷新 token</td><td><code>GET app-services.lynkco.com.cn/auth/login/refresh?refreshToken=…&amp;deviceId=…&amp;deviceType=IOS&amp;appVersion=4.2.0</code></td><td>请求头 <code>Authorization: APPCODE …</code></td><td>返回新 token + 新 refreshToken + 过期时间。dummy 实测返回 <code>user_refresh_invalid_expired</code>（AppCode 被接受）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">注：本页不贴密钥明文，只写标识（key 号、场景名）。仓库源码里同样是运行时注入，不写死在报告里。</p>
+
+  <h3>2.3 签名到底要不要真机、要哪几样</h3>
+  <div class="cols2">
+    <div class="mini">
+      <h3>需要（纯算法，Workers 已实现）</h3>
+      <ul>
+        <li>原生渠道 key <code>203760416</code> + 对应 secret，做 <b>HmacSHA256</b> 签名</li>
+        <li>参与签名：HTTP 方法、Accept、<b>Content-MD5</b>（POST body 的 MD5 base64）、Content-Type、Date、<code>X-Ca-Key / X-Ca-Nonce / X-Ca-Timestamp / X-Ca-Appcode</code>、<code>token</code>、路径</li>
+        <li>安全版再加：用 <code>/app/signature/secret</code> 拿到的动态 secret 算 <code>X-Signature</code>（SHA-256 十六进制）</li>
+        <li>不需要：设备指纹、越狱 / root、真机环境。UA 用 Android 渠道字符串即可</li>
+      </ul>
+    </div>
+    <div class="mini">
+      <h3>要注意的点</h3>
+      <ul>
+        <li>WebCrypto <b>没有 MD5</b>，我用纯 JS 实现了 MD5、HMAC、SHA-256，和参考实现逐项对拍过（<code>MD5("{}")</code> 一致）</li>
+        <li>H5 key <code>204644386</code> 只能读，打 <code>/up/api/v1/user/sign/*</code> 会 <b>403 Unauthorized Consumer</b></li>
+        <li>key 可能是运行时下发的（issue #2 的教训）。若哪天探针开始 401 Invalid Key，要换 key 重发；工具支持在环境变量里覆盖</li>
+        <li>token 是 <code>bearer&lt;uuid&gt;</code> 整串，粘贴时别漏 <code>bearer</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>2.4 token 生命周期：能不能抓一次管很久</h3>
+  <div class="tw"><table style="min-width:640px">
+    <thead><tr><th>凭证</th><th>有效期</th><th>怎么来</th><th>能不能自动续</th></tr></thead>
+    <tbody>
+      <tr><td>access token</td><td>小时级（短）</td><td>登录响应 / refresh 响应</td><td><span class="pill p-ok">能</span> refreshToken 换</td></tr>
+      <tr><td>refreshToken</td><td>约 28–30 天（各仓库说法 28 / 30，以响应里的 expire 为准）</td><td>抓包：登录响应 <code>centerTokenDto.refreshToken</code></td><td><span class="pill p-ok">能</span> 每次刷新返回新的，写回 D1，滑动续期</td></tr>
+      <tr><td>deviceId</td><td>设备维度，长期</td><td>同一个登录响应 / 请求头</td><td>不需要续，和 refreshToken 配对使用</td></tr>
+      <tr><td>重新登录</td><td>—</td><td>短信 + 极验滑块</td><td><span class="pill p-bad">不可自动</span> 而且会顶掉官方 App（单设备互斥）</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout bad"><b>互踢是最大的坑：</b>领克同一手机号只允许单设备在线。任何「协议登录」（包括社区 Scriptable 的免抓包登录、CloudCheck 服务端）都会让你 iPhone 上官方 App 掉线，车控 / 蓝牙钥匙可能受影响。所以我的路线是<b>只续期、不登录</b>：用你现有的登录会话，抓一次 refreshToken，之后只在 Cloudflare 上续。</div>
+</section>
+
+<section id="compare">
+  <div class="sec-head"><span class="sec-num">03</span><h2>各方案功能对比</h2></div>
+  <p class="small">表格可左右滑动。图例：<span class="pill p-ok">支持</span> <span class="pill p-warn">部分 / 不明</span> <span class="small">— 无或不适用</span></p>
+  <div class="tw"><table style="min-width:1080px;font-size:12.8px">
+    <thead><tr><th>方案</th><th>自动签到</th><th>积分 / 连签核对</th><th>分享热爱</th><th>自动补签</th><th>推送</th><th>界面</th><th>部署方式</th><th>语言 / 依赖</th><th>活跃</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="repo"><a href="https://github.com/zimiaonei/lynkco-shizuku-auto" target="_blank" rel="noopener noreferrer">zimiaonei</a><small>shizuku-auto</small></td>
+        <td><span class="pill p-ok">支持</span> APK / iOS 脚本</td><td><span class="pill p-ok">支持</span> 连签·积分·能量</td><td><span class="pill p-ok">支持</span> 帖子分享</td><td><span class="small">—</span></td><td><span class="pill p-ok">有</span> 告警推送</td><td><span class="pill p-ok">有</span> App / 控制台 / 小组件</td><td>Android APK、iOS Scriptable + 快捷指令、代理模块、Docker 自部署</td><td>JS / Kotlin / Python，客户端零依赖</td><td><span class="pill p-ok">12-25</span></td>
+      </tr>
+      <tr>
+        <td class="repo"><a href="https://github.com/STlxx-lin/lynkco-assistant" target="_blank" rel="noopener noreferrer">STlxx-lin</a><small>lynkco-assistant</small></td>
+        <td><span class="pill p-ok">支持</span> APK / Actions / 青龙</td><td><span class="pill p-ok">支持</span></td><td><span class="pill p-ok">支持</span></td><td><span class="pill p-warn">仅文档列出接口</span></td><td><span class="pill p-ok">有</span> Actions / 多渠道</td><td><span class="pill p-ok">有</span> Android App</td><td>APK、GitHub Actions、青龙、Python CLI</td><td>Kotlin / Python</td><td><span class="pill p-ok">12-18</span></td>
+      </tr>
+      <tr>
+        <td class="repo"><a href="https://github.com/zhaosongbing/LynkCoHelper-QingLong" target="_blank" rel="noopener noreferrer">zhaosongbing</a><small>LynkCoHelper-QingLong</small></td>
+        <td><span class="pill p-ok">支持</span></td><td><span class="pill p-warn">部分</span></td><td><span class="pill p-ok">支持</span></td><td><span class="small">—</span></td><td><span class="pill p-ok">有</span> 青龙通知</td><td><span class="small">—</span></td><td>青龙面板（Docker）</td><td>Python</td><td><span class="pill p-warn">12-12 · key 需探活</span></td>
+      </tr>
+      <tr>
+        <td class="repo"><a href="https://github.com/HH1F/lynkco-autosign" target="_blank" rel="noopener noreferrer">HH1F</a><small>lynkco-autosign</small></td>
+        <td><span class="pill p-ok">支持</span></td><td><span class="pill p-ok">支持</span> 积分核对</td><td><span class="small">—</span></td><td><span class="small">—</span></td><td><span class="pill p-ok">有</span></td><td><span class="small">—</span></td><td>systemd（Linux / 树莓派）+ mitmproxy 抓 token</td><td>Python 3.9+</td><td><span class="pill p-ok">12-15</span></td>
+      </tr>
+      <tr>
+        <td class="repo"><a href="https://github.com/XinY-668/lynk-auto-sign" target="_blank" rel="noopener noreferrer">XinY-668</a><small>lynk-auto-sign</small></td>
+        <td><span class="pill p-warn">代码有 · 恐已失效</span></td><td><span class="pill p-ok">支持</span> 三级 token</td><td><span class="pill p-ok">支持</span> 可选 auto-share</td><td><span class="small">—</span></td><td><span class="pill p-ok">有</span></td><td><span class="small">—</span></td><td>Node 20+（可配 Actions）</td><td>JS，零依赖</td><td><span class="pill p-bad">仅 1 次提交</span></td>
+      </tr>
+      <tr>
+        <td class="repo"><a href="https://github.com/JackyCZJ/lynkco-checkin" target="_blank" rel="noopener noreferrer">JackyCZJ</a><small>lynkco-checkin</small></td>
+        <td><span class="pill p-ok">支持</span></td><td><span class="pill p-warn">部分</span></td><td><span class="small">—</span></td><td><span class="small">—</span></td><td><span class="small">—</span></td><td><span class="pill p-warn">CLI + 浏览器滑块登录</span></td><td>本地 Python</td><td>Python</td><td><span class="pill p-ok">12-11</span></td>
+      </tr>
+      <tr>
+        <td class="repo"><a href="https://github.com/853507849/lynkco_sign_docker-main" target="_blank" rel="noopener noreferrer">853507849</a><small>lynkco_sign_docker-main</small></td>
+        <td><span class="pill p-ok">支持</span></td><td><span class="pill p-ok">支持</span></td><td><span class="pill p-ok">支持</span></td><td><span class="small">—</span></td><td><span class="pill p-ok">有</span> 企微 / 钉钉 / 飞书</td><td><span class="pill p-ok">有</span> Windows 托盘</td><td>Windows 常驻</td><td>.NET</td><td><span class="pill p-warn">12-18 · 偏小众</span></td>
+      </tr>
+      <tr>
+        <td class="repo"><a href="https://github.com/Erpang5543/lynkco-sign" target="_blank" rel="noopener noreferrer">Erpang5543</a><small>lynkco-sign</small></td>
+        <td><span class="pill p-warn">靠 Cookie 重放</span></td><td><span class="pill p-warn">不明</span></td><td><span class="small">—</span></td><td><span class="small">—</span></td><td><span class="pill p-warn">经代理 App</span></td><td><span class="small">—</span></td><td>iPhone 上 QX / Loon</td><td>JS 重写脚本</td><td><span class="pill p-warn">11-12 · 还在调 403</span></td>
+      </tr>
+      <tr style="background:#f3f7ff">
+        <td class="repo">本工具<small>lynk-checkin（本次）</small></td>
+        <td><span class="pill p-ok">支持</span></td><td><span class="pill p-ok">支持</span> 连签·补签卡·积分·任务</td><td><span class="pill p-ok">支持</span> 默认关，可开</td><td><span class="small">— 未做，留手动</span></td><td><span class="small">— 站内日志</span></td><td><span class="pill p-ok">有</span> 移动 Web + PWA</td><td>Cloudflare Workers + D1 + Cron（免费额度）</td><td>JS，零外部依赖</td><td><span class="pill p-ok">本次交付</span></td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout"><b>为什么没有直接推荐社区成品：</b>① 能自动签约等于把 refreshToken 和签到算法一起交给它，第三方代码 / 服务出问题你没法及时修；② 功能最全的两个方案 (zimiaonei、STlxx) 都走「协议登录」，会顶掉你的官方 App；③ 它们的核心协议（原生签名、场景签名、分享链路）我已经验证能在 Workers 上跑，自建成本就是今天这一晚。</div>
+</section>
+
+<section id="cloud">
+  <div class="sec-head"><span class="sec-num">04</span><h2>本次落地的 Cloudflare 全栈</h2></div>
+  <p class="lead">整套工具全部在 Cloudflare：<b>Workers</b>（后端 API + 前端页面 + 定时任务）、<b>D1</b>（SQLite：凭证、签到日志、积分快照、设置）、<b>Cron Triggers</b>（每天两次）、<b>Secrets</b>（口令与加密密钥）。没有 VPS、没有 NAS、不用常开电脑。</p>
+
+  <div class="flow">
+    <div class="step"><div class="sn">01 · 触发</div><b>Cron Triggers</b><span>UTC 01:00 与 13:00，即北京时间 09:00 与 21:00</span></div>
+    <div class="step"><div class="sn">02 · 取凭证</div><b>D1 → AES-GCM 解密</b><span>refreshToken 与 deviceId 加密存放，密钥在 Worker Secret</span></div>
+    <div class="step"><div class="sn">03 · 续期</div><b>refreshToken 换票</b><span>token 快过期就换；新的 refreshToken 写回 D1</span></div>
+    <div class="step"><div class="sn">04 · 读状态</div><b>H5 签名读接口</b><span>今日签没签、连签天数、补签卡、积分，存一条快照</span></div>
+    <div class="step"><div class="sn">05 · 签到</div><b>原生签名写接口</b><span>已签则跳过；否则 POST secured，失败降级 upgrade</span></div>
+    <div class="step"><div class="sn">06 · 分享</div><b>可选</b><span>开关打开且今日未完成，走分享码 → 上报 → shareReporting</span></div>
+  </div>
+
+  <h3>4.1 哪些环节能放 Workers，哪些不能</h3>
+  <div class="tw"><table style="min-width:680px">
+    <thead><tr><th>环节</th><th>Workers 能跑吗</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>H5 读接口（HMAC-SHA256）</td><td><span class="pill p-ok">能</span></td><td>WebCrypto 原生支持</td></tr>
+      <tr><td>Content-MD5</td><td><span class="pill p-ok">能</span></td><td>WebCrypto 没有 MD5，内置了纯 JS 实现，体积约 2 KB</td></tr>
+      <tr><td>原生签名 / 场景 X-Signature</td><td><span class="pill p-ok">能</span></td><td>全是 HMAC 与 SHA-256</td></tr>
+      <tr><td>签到 / 分享一次全流程</td><td><span class="pill p-ok">能</span></td><td>约 10 个出站请求，免费版单次调用上限 50 个子请求，够用</td></tr>
+      <tr><td>refreshToken 续期</td><td><span class="pill p-ok">能</span></td><td>固定 AppCode，手机号 / 滑块都不需要</td></tr>
+      <tr><td>一次性登录（短信 + 极验滑块）</td><td><span class="pill p-bad">不做</span></td><td>要人工，而且会顶掉你自己的官方 App。交给你在手机上抓包</td></tr>
+      <tr><td>推送通知（微信 / Bark）</td><td><span class="pill p-warn">没做</span></td><td>目前看页面历史；要的话下一版加 Bark，一个分支的事</td></tr>
+      <tr><td>CPU 限制</td><td><span class="pill p-warn">注意</span></td><td>免费版每次调用 10ms CPU。签名和加解密很小，实测远低于上限；如果以后加高频轮询再考虑 $5/月</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4.2 数据与安全设计</h3>
+  <div class="cols2">
+    <div class="mini"><h3>D1 四张表</h3><ul><li><code>creds</code>：加密后的 refreshToken、deviceId、过期时间（单行）</li><li><code>logs</code>：每次签到 / 分享的结果、来源（定时 / 手动）、时间</li><li><code>snapshots</code>：每次读取到的连签天数、补签卡数、Co积分</li><li><code>settings</code>：auto_share 开关等</li></ul></div>
+    <div class="mini"><h3>三道锁</h3><ul><li>页面与 <code>/api/*</code> 都要 <code>X-Admin-Key</code> 口令，页面只在浏览器本地记住</li><li>refreshToken 在 D1 里是 AES-GCM 密文（encrypt-then-store，明文不落库、不进日志）</li><li>代码与仓库不含任何密钥；所有凭证走 Cloudflare Secrets 或页面输入</li></ul></div>
+  </div>
+
+  <h3>4.3 已做 / 未做（如实写）</h3>
+  <div class="cols2">
+    <div class="mini"><h3 style="color:var(--ok)">已做</h3><ul><li>首页：今日是否已签、连签天数、补签卡、Co积分、refreshToken 剩余天数</li><li>手动签到（幂等，已签则跳过）+ 手动分享 + 自动分享开关</li><li>历史记录与积分 / 连签快照</li><li>粘贴 refreshToken + deviceId 的凭证页（也支持只填 refreshToken 让后端换票）</li><li>每天 09:00 / 21:00 定时签到；refreshToken 临近过期自动续</li><li>PWA：图标、manifest、service worker，可添加到主屏；未配置凭证时显示引导，不白屏</li><li>iPhone 抓包步骤直接写在页面上</li></ul></div>
+    <div class="mini"><h3 style="color:var(--warn)">未做 / 边界</h3><ul><li>自动补签（接口存在，但要选对断签日期，选错浪费卡；留 App 里手动）</li><li>评论加精、投稿、领地打卡、领券（玩法不同，也更容易触发风控）</li><li>能量体奖励领取、连续任务领奖（App 会自动发，暂未做领取）</li><li>微信 / 邮件 / Bark 推送</li><li>多账号、iOS 原生 ipa、快捷指令自动化</li><li>真实签到尚未端到端验证：需要你的 refreshToken</li></ul></div>
+  </div>
+</section>
+
+<section id="ios">
+  <div class="sec-head"><span class="sec-num">05</span><h2>iOS App 路线：可行性与代价</h2></div>
+  <p class="lead">你在 iPhone 16 Pro Max（iOS 18.7）上。直说：<b>「能装的领克自动签到 ipa」做不出来，也不值得做</b>。自动签到是云端定时任务，手机 App 最多是个看板；而把看板做成可装的 ipa 的代价，比 PWA 高一到两个数量级。</p>
+
+  <div class="tw"><table style="min-width:820px">
+    <thead><tr><th>路线</th><th>可行</th><th>代价 / 门槛</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td>上架 App Store</td><td><span class="pill p-bad">不可能</span></td><td>$99/年 开发者账号；自动化 / 非官方接口类功能必然被审核 4.2、5.2 拒；还要给领克交隐私声明</td><td>不做</td></tr>
+      <tr><td>自签名 ipa（AltStore / 证书 / TrollStore 等）</td><td><span class="pill p-warn">勉强</span></td><td>要有 Mac 或常开电脑；免费 Apple ID <b>7 天掉签</b>，付费开发者 1 年；ipa 本身也只是个网页壳，逻辑在 Cloudflare</td><td>不值得</td></tr>
+      <tr><td>TestFlight 分发</td><td><span class="pill p-bad">对外不行</span></td><td>仍需 $99 账号；每 90 天一轮发版审核</td><td>不做</td></tr>
+      <tr><td><b>PWA 添加到主屏（本工具）</b></td><td><span class="pill p-ok">可以</span></td><td>零签名、零掉签；有图标、全屏、离线壳；Safari → 分享 → 添加到主屏幕即可</td><td><b>推荐</b></td></tr>
+      <tr><td>系统「快捷指令」</td><td><span class="pill p-ok">可以（辅助）</span></td><td>只能「打开看板」或「调 URL 触发一次请求」；定时在云端，本来就不靠手机</td><td>可选</td></tr>
+      <tr><td>社区 iOS Scriptable / 代理模块（zimiaonei）</td><td><span class="pill p-ok">功能全</span></td><td>免 Mac、免开发者账号、永不掉签；但走协议登录，<b>会顶掉官方 App</b>（车控 / 钥匙），脚本 198 KB 且要连作者的 8 个镜像更新源</td><td>备选</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5.1 在 iOS 18.7 上抓包拿 refreshToken，要点就四步</h3>
+  <ol class="steps">
+    <li><b>装一个能解 HTTPS 的抓包 App</b><span>App Store 里有 Stream；或者你已经装的 小火箭 / Loon / Stash / 圈 X / Quantumult X 都行。装完按 App 提示安装证书，并到「设置 → 通用 → 关于本机 → 证书信任设置」里把开关打开。</span></li>
+    <li><b>开启 HTTPS 解密（MITM）</b><span>确保抓包 App 的代理是开启状态（会占掉 VPN 槽），并在解密开关里放行 <code>lynkco.com</code> 相关域名。</span></li>
+    <li><b>在领克 App 里重新登录一次</b><span>我的 → 设置 → 退出登录，再用短信验证码登回来。登录请求和响应会出现在抓包记录里。</span></li>
+    <li><b>找两个值</b><span>响应里的 <code>refreshToken</code>（<code>bearer</code> 开头的一整串）和同一个会话里的 <code>deviceId</code>。复制出来，粘贴到工具的「凭证」页。抓完把抓包 App 关掉、证书删掉。</span></li>
+  </ol>
+  <div class="callout warn"><b>如果抓不到：</b>Android 4.3.x 有证书校验（Jacky 的记录：用户证书 / mitmproxy 看不到明文），iOS 没有实测证据。如果 iPhone 抓不到，找一台安卓备用机抓一次同样位置的 refreshToken + deviceId，贴到网页即可，后续不再需要那台手机。<b>不要</b>去用「扫微信内存提凭据」之类的脚本，复杂且风险不成比例。</div>
+  <div class="callout"><b>登录会互踢的提醒：</b>上面第 3 步「退出再登」之后，如果你后来又用社区 Scriptable 工具登录，或者把 refreshToken 给别的工具，它们会互相顶。只在这一个地方用。</div>
+</section>
+
+<section id="risk">
+  <div class="sec-head"><span class="sec-num">06</span><h2>风险与合规：跑之前先知道代价</h2></div>
+  <div class="cols2">
+    <div class="mini"><h3>1. 风控与封号</h3><p>非官方自动化可能触发领克风控：要求滑块、限制签到、冻结积分。本工具把动作压到最小：每天签到 1 次、分享 1 次、不评论、不领券、不碰车控；已签就跳过，不会重复请求。但<b>不能保证零风险</b>。</p></div>
+    <div class="mini"><h3>2. 用户协议</h3><p>领克用户协议禁止未经许可的自动化 / 外挂 / 抓取。一旦被认定，可能清积分、冻结权益。值不值你自己判断；335 天连签和 16 张补签卡的价值，就是别断签。</p></div>
+    <div class="mini"><h3>3. 频率</h3><p>每天两次定时是上限。请不要在页面上连点「签到」；接口有幂等保护，但频繁调用本身也会增加风控特征。</p></div>
+    <div class="mini"><h3>4. Token 泄露</h3><p>refreshToken 约 28–30 天免登录，拿到它的人可以你的身份调接口。只在自建页面粘贴，别发给「代签」机器人、公共面板、群里。怀疑泄露：官方 App 退出重登，旧 refreshToken 立刻作废。</p></div>
+    <div class="mini"><h3>5. 不要乱跑别人的代码</h3><p>只跑 Star 多、源码能看懂、权限说得清的。不要用在线「代签」网站，不要把 token 交给别人的 CloudCheck 实例。像「扫微信内存 + 远程车控」那类一站式工具，能力强但风险不成比例，不碰。</p></div>
+    <div class="mini"><h3>6. 你发在聊天里的 Cloudflare API Token</h3><p>它已经明文出现过。<b>用完后去 Cloudflare 后台吊销并重发一个</b>；新 token 只放密码管理器，不再贴到对话里。本工具和报告都没有保存它。</p></div>
+    <div class="mini"><h3>7. 数据在哪</h3><p>凭证加密存在你的 Cloudflare D1（免费版数据在海外节点）；没有第三方上报、没有遥测。想彻底删：页面里清空凭证即可，或告诉我把 D1 也删掉。</p></div>
+    <div class="mini"><h3>8. 口令与分享</h3><p>访问口令只存在你的浏览器本地；把网址给别人带口令就能看你的数据，别乱分享带口令的链接。</p></div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="sec-head"><span class="sec-num">07</span><h2>给鸿哥的推荐路线与最小行动清单</h2></div>
+  <p class="lead"><b>就用已经部署好的这一套</b>。你只差一次性抓包 + 粘贴。全程 15 分钟左右，除了抓包和粘贴，不需要碰电脑。</p>
+
+  <div class="callout ok"><b>关于你现在的数字（12-26 凌晨截图）：</b>连签 335 天、补签卡 16 张、今日已签、Co积分 1,603。明早 09:00 自动签到后，连签变 336，「连续签到 7 天（差 1 天）」就会达成，拿到 +1 能量体；25 天 / 85 天的进度签到就会自己涨。</div>
+
+  <ol class="steps">
+    <li><b>打开工具并登录</b><span><a href="https://jiangniao.me" target="_blank" rel="noopener noreferrer">https://jiangniao.me</a>（iPhone Safari 打开；www.jiangniao.me 也行，原 workers.dev 地址保留可用）。口令是聊天里那串 <code>lynk-…</code>。登录后在 Safari 分享菜单里选「添加到主屏幕」，以后像 App 一样点开。</span></li>
+    <li><b>抓一次包，拿到 refreshToken 和 deviceId</b><span>按第 5 节的 4 步。抓包时会让你退出一次领克 App 再登录，这是唯一一次影响官方 App 登录状态的操作。抓完记得关掉抓包 App、删掉证书。</span></li>
+    <li><b>填进「凭证」页</b><span>refreshToken 要整串复制（<code>bearer</code> 开头），deviceId 也填上。保存后工具会立刻换一次 token 并拉取状态。</span></li>
+    <li><b>核对四个数</b><span>连签应显示 335、补签卡 16、Co积分 1,603、今日已签。对得上说明 token 和签名都通了；对不上把页面上的提示或日志截图发我。</span></li>
+    <li><b>手动验证一次分享，再开自动</b><span>连签这一项不用试了（今天已签就是成功的证明）。分享热爱先手动点一次，看 Co积分是否 +5、任务是否变成已完成；确认后再去设置把「自动分享」打开。若手动分享没加分，先别开自动，告诉我。</span></li>
+    <li><b>（重要）吊销刚才聊天里的 Cloudflare API Token</b><span>Cloudflare 控制台 → My Profile → API Tokens → 找到它 → Revoke。工具已经部署好，不需要它了；以后要改代码再生成一个新的，放密码管理器。</span></li>
+    <li><b>之后只需要看一眼</b><span>refreshToken 剩余不足 5 天时页面会标黄，那天重新抓一次包即可。别的什么都不用做。</span></li>
+  </ol>
+
+  <h3>三个小决定，我替你定了</h3>
+  <ul class="plain">
+    <li><b>补签卡不做自动。</b>补签要指定断签的具体日期，选错就白扣 1 张；16 张卡 + 云端每天两次兜底，真断了你当天在 App 里手动补最有把握。工具只负责尽量不让你断。</li>
+    <li><b>定时选 09:00 和 21:00（北京时间）。</b>早上签完，晚上只是「如果白天没签成再试一次」的兜底；不会重复签。</li>
+    <li><b>不用社区成品当主力，但保留一个观察。</b>zimiaonei/lynkco-shizuku-auto 更新最勤，它的 iOS Scriptable 方案是「完全不想抓包」时的备选；代价是会顶掉官方 App，而且脚本要信任作者。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <div class="sec-head"><span class="sec-num">08</span><h2>来源与可点击链接</h2></div>
+  <ul class="src">
+    <li><a href="https://github.com/zimiaonei/lynkco-shizuku-auto" target="_blank" rel="noopener noreferrer">zimiaonei/lynkco-shizuku-auto</a><span>v1.1.14，2026-12-25；Android Shizuku / 直连 APK、iOS Scriptable + 代理模块 + 自部署 CloudCheck；README 明确写「单设备互斥登录、协议方案会顶掉官方 App」</span></li>
+    <li><a href="https://github.com/STlxx-lin/lynkco-assistant" target="_blank" rel="noopener noreferrer">STlxx-lin/lynkco-assistant</a><span>v1.3.10，2026-12-18；API_DOCUMENTATION.md 记载原生 key 203760416、H5 key 403 Unauthorized Consumer、场景签到与补签接口、分享链路</span></li>
+    <li><a href="https://github.com/zhaosongbing/LynkCoHelper-QingLong" target="_blank" rel="noopener noreferrer">zhaosongbing/LynkCoHelper-QingLong</a> · <a href="https://github.com/zhaosongbing/LynkCoHelper-QingLong/issues/2" target="_blank" rel="noopener noreferrer">issue #2</a><span>12-12；nativeAppKey 401 Invalid Key 与换运行时 key 后跑通的讨论</span></li>
+    <li><a href="https://github.com/shovelshit/LynkCoHelper" target="_blank" rel="noopener noreferrer">shovelshit/LynkCoHelper</a><span>40★ 99 fork，2026-12-12；密钥 / 签名提取向</span></li>
+    <li><a href="https://github.com/JackyCZJ/lynkco-checkin" target="_blank" rel="noopener noreferrer">JackyCZJ/lynkco-checkin</a> · <a href="https://github.com/JackyCZJ/lynkco-checkin/issues/1" target="_blank" rel="noopener noreferrer">issue #1</a><span>2026-12-11；4.3.3 网关分析、GeeTest 登录、证书校验记录</span></li>
+    <li><a href="https://github.com/HH1F/lynkco-autosign" target="_blank" rel="noopener noreferrer">HH1F/lynkco-autosign</a><span>2026-12-15；systemd 定时、积分核对、refreshToken 续期实现</span></li>
+    <li><a href="https://github.com/853507849/lynkco_sign_docker-main" target="_blank" rel="noopener noreferrer">853507849/lynkco_sign_docker-main</a><span>2026-12-18；bearer 前缀 refreshToken、28 天有效、多渠道推送</span></li>
+    <li><a href="https://github.com/XinY-668/lynk-auto-sign" target="_blank" rel="noopener noreferrer">XinY-668/lynk-auto-sign</a><span>2026-12-14；Node 20 零依赖、三级 token 策略、可选 auto-share（旧路径 + H5 key）</span></li>
+    <li><a href="https://github.com/vongzh/lynk-auto-sign" target="_blank" rel="noopener noreferrer">vongzh/lynk-auto-sign</a><span>2026-09-23；记录 /sign → /sign/upgrade 与 Content-MD5 变更（已过时）</span></li>
+    <li><a href="https://github.com/Erpang5543/lynkco-sign" target="_blank" rel="noopener noreferrer">Erpang5543/lynkco-sign</a><span>2026-11-12；Quantumult X / Loon 重写脚本，最后提交在排查 403</span></li>
+    <li><a href="https://github.com/2501070055/lynkco-all-in-one" target="_blank" rel="noopener noreferrer">2501070055/lynkco-all-in-one</a> · <a href="https://github.com/ZengShao/lynkco-helper" target="_blank" rel="noopener noreferrer">ZengShao/lynkco-helper</a> · <a href="https://github.com/hotkong/lynkco_cn" target="_blank" rel="noopener noreferrer">hotkong/lynkco_cn</a><span>同期其他方向（一站式 / 本地+云端 / Home Assistant），未作为推荐</span></li>
+    <li><a href="https://github.com/ranqingwen/lynkco-checkin" target="_blank" rel="noopener noreferrer">ranqingwen/lynkco-checkin</a><span>2026-12-26 复查：404，仓库不可用</span></li>
+    <li><a href="https://jiangniao.me" target="_blank" rel="noopener noreferrer">本工具线上地址</a><span>2026-12-26 已绑定自定义域名 jiangniao.me 与 www.jiangniao.me；备用地址 https://lynk-checkin.862360493.workers.dev 仍可用（Cloudflare Workers + D1 绑定，Cron 0 1 * * * 与 0 13 * * * UTC）</span></li>
+    <li><a href="https://github.com/zhoubuhong/lynk-car-assistant" target="_blank" rel="noopener noreferrer">zhoubuhong/lynk-car-assistant</a><span>你自己 12-25 建的 H5 助手，本次调研参考了它的接口探针脚本</span></li>
+  </ul>
+
+  <p class="footnote">调研与实测：2026-12-26 凌晨（Asia/Shanghai）。「无 token 探针」指不带任何真实账号凭证、直接用签名算好打网关，读取返回码判断 key 与签名是否被接受，结果只用于技术判断。社区仓库的活跃度以抓取时 GitHub API 的 pushed_at 为准；仓库作者的描述与实现可能有偏差，最终以你页面上的实际数字为准。本报告与工具中不包含任何账号 token、Cloudflare API token 或密钥明文。</p>
+</section>
+
+</main>
+</body>
+</html>

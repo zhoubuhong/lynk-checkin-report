@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>领克签到助手 · 使用说明</title>
+<style>
+:root{--paper:#f5f3ee;--card:#fff;--ink:#13161d;--muted:#575e6d;--line:#e4e0d6;--line2:#efede6;--blue:#0a46c2;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--serif:"Songti SC","Noto Serif SC",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.75 var(--sans)}
+header.top{background-color:#0b2f80;background-image:linear-gradient(135deg,#0b2f80,#0a46c2 55%,#1f69e8);color:#fff;padding:30px 22px 26px}
+header.top .in,main,footer{max-width:820px;margin:0 auto}header.top .k{font:12px var(--mono);letter-spacing:.08em;color:#cfe0ff}
+header.top h1{font-family:var(--serif);font-size:clamp(26px,4.5vw,40px);line-height:1.25;margin:8px 0 6px}
+header.top p{margin:0;color:#e2ecff;font-size:14px}
+header.top a{color:#fff}
+main{padding:8px 22px 50px}h1,h2{font-family:var(--serif)}
+h1{font-size:30px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin:28px 0 12px}
+h2{font-size:22px;margin:30px 0 8px}h3{font-size:16.5px;margin:18px 0 6px}
+p{margin:9px 0}a{color:var(--blue);text-underline-offset:2px}
+code{font:12.5px var(--mono);background:#eef0f4;color:#1d2b4d;padding:1px 5px;border-radius:5px;word-break:break-all}
+pre{background:#0f1730;color:#dce6ff;padding:12px 14px;border-radius:10px;overflow-x:auto}pre code{background:none;padding:0;color:inherit}
+.callout{border-left:4px solid var(--blue);background:#eaf0ff;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px;line-height:1.55}
+th{text-align:left;background:#f7f6f1;padding:8px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 11px;border-bottom:1px solid var(--line2);vertical-align:top}tr:last-child td{border-bottom:0}
+ul,ol{padding-left:22px;margin:8px 0}li{margin:4px 0}
+footer{max-width:820px;margin:0 auto;padding:0 22px 40px;font-size:12.5px;color:var(--muted)}
+footer a{color:var(--blue)}
+@media(max-width:640px){main{padding:6px 16px 40px}body{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="k">LYNK-CHECKIN · 使用说明 · 2026-12-26</div>
+  <h1>领克签到助手 · 使用说明</h1>
+  <p><a href="index.html">← 返回社区方案调研报告</a> · 工具地址 <a href="https://jiangniao.me">https://jiangniao.me</a></p>
+</div></header>
+<main>
+<h1>领克签到助手（lynk-checkin）</h1>
+<p>自用的领克 App 每日自动签到工具，全部跑在 Cloudflare 上：</p>
+<ul><li><b>Workers</b>：后端 API + 前端单页（内嵌在 <code>src/ui.js</code>）+ 定时任务</li><li><b>D1</b>：SQLite（凭证密文、签到日志、积分快照、设置）</li><li><b>Cron Triggers</b>：每天 UTC 01:00 / 13:00（北京时间 09:00 / 21:00）各跑一次</li><li><b>Secrets</b>：<code>ADMIN_KEY</code>（页面/接口口令）、<code>ENC_KEY</code>（32 字节 base64，AES-GCM 加密 refreshToken）</li></ul>
+<div class="callout">线上地址：<a href="https://jiangniao.me">https://jiangniao.me</a> （www.jiangniao.me 同样可用）<br>原 workers.dev 地址仍可用：<a href="https://lynk-checkin.862360493.workers.dev">https://lynk-checkin.862360493.workers.dev</a><br>访问口令：部署时设置的 <code>ADMIN_KEY</code>（不在本仓库，见你的聊天消息）</div>
+<h2>能做什么</h2>
+<div class="tw"><table><thead><tr><th>功能</th><th>说明</th></tr></thead><tbody><tr><td>自动签到</td><td>每天 09:00，21:00 未签时兜底重跑；已签幂等跳过</td></tr><tr><td>状态看板</td><td>今日是否已签、连续签到天数、补签卡、Co积分、refreshToken 剩余天数</td></tr><tr><td>历史记录</td><td>每次签到 / 分享结果（定时 / 手动）+ 积分与连签快照</td></tr><tr><td>自动分享（可选，默认关）</td><td>做「分享热爱」任务：getShareCode → 上报 → shareReporting</td></tr><tr><td>凭证自动续期</td><td>refreshToken 换新 token，新 refreshToken 写回 D1（滑动续期）</td></tr><tr><td>PWA</td><td>有图标和 manifest，可「添加到主屏幕」；未配置凭证时显示引导页，不白屏</td></tr><tr><td>移动端</td><td>单页，手机优先适配</td></tr></tbody></table></div>
+<h2>没做什么</h2>
+<ul><li>自动补签（接口是 <code>POST /up/api/v1/user/sign/supplementSign</code>，body <code>{&quot;date&quot;: 毫秒}</code>，会扣 1 张补签卡；选错日期就浪费，所以留给你在官方 App 里手动补）</li><li>评论加精、投稿、领地打卡、领券、能量体领取</li><li>微信 / 邮件 / Bark 推送（只有站内历史）</li><li>多账号</li><li>iOS 原生 ipa、快捷指令自动化（网页加到主屏就是最省事的形态）</li><li>任何登录动作：<b>不碰短信 / 极验滑块</b>。领克是单设备互斥，重新登录会顶掉官方 App；本工具只用你抓包得到的 refreshToken 续期</li></ul>
+<h2>首次使用</h2>
+<ol><li>手机 Safari / 微信里打开线上地址，输入访问口令。</li><li>抓包拿到 <code>refreshToken</code> 和 <code>deviceId</code>（见下节）。</li><li>在「凭证」页粘贴保存。保存后工具会立刻刷新一次 token 并拉取状态。</li><li>核对：连续签到天数、补签卡数、Co积分、今日是否已签，应与 App 内一致。</li><li>手动点一次「分享」，看 Co积分是否 +5；确认后再去设置打开「自动分享」。</li><li>Safari 分享菜单 →「添加到主屏幕」，以后像 App 一样打开。</li></ol>
+<h2>iPhone 抓包要点（iOS 18.7）</h2>
+<p>工具本体是网页，抓包只是<b>一次性</b>拿两个值。需要：能解 HTTPS 的抓包 App（Stream 免费，或你已有 小火箭 / Loon / Stash / 圈 X / Quantumult X）。</p>
+<ol><li>安装抓包 App 的证书；到「设置 → 通用 → 关于本机 → 证书信任设置」打开完全信任。</li><li>打开抓包 App 的代理开关和 HTTPS 解密（MITM），放行领克域名。</li><li>在领克 App 里退出登录，再用短信验证码登回来（这是唯一一次影响官方 App 登录状态的操作）。</li><li>在抓包记录里找到登录响应 / 刷新请求：<ul><li><code>refreshToken</code>：<code>bearer</code> 开头的整串（<code>bearer</code> + UUID），必须整串复制</li><li><code>deviceId</code>：同一会话里的设备 ID 字符串</li></ul></li><li>粘贴到工具「凭证」页保存。之后关掉抓包 App，删除证书。</li></ol>
+<p>抓不到怎么办：Android 4.3.x 有证书校验（社区记录），iOS 未实测。iPhone 抓不到就找一台安卓备用机抓一次，把两个值贴到网页即可，之后不再需要那台手机。<b>不要</b>用扫描微信内存提取凭据的脚本，风险和收益不成比例。</p>
+<h2>凭证与 token 生命周期</h2>
+<ul><li>token 格式是 <code>bearer&lt;uuid&gt;</code>（整串，含 <code>bearer</code>）。</li><li>access token 小时级；refreshToken 约 28–30 天，每次刷新会轮换并滑动延期。</li><li>页面会显示 refreshToken 剩余天数；不足 5 天会标黄，届时重新抓一次包粘贴即可。</li><li>refreshToken 失效的典型原因：你在别处重新登录了领克 App / 用了会协议登录的第三方工具（互踢）。重新抓一次即可。</li></ul>
+<h2>数据与安全</h2>
+<ul><li>凭证在 D1 里是 AES-GCM 密文（密钥在 Worker Secret <code>ENC_KEY</code>）；明文不落库、不进日志。</li><li>页面与 <code>/api/*</code> 需要 <code>X-Admin-Key</code> 口令；页面只在浏览器 localStorage 里记口令。</li><li>代码里没有任何账号 token、Cloudflare API token 或口令。</li><li>不向第三方上报，无遥测。想清空数据：页面里清空凭证（或让部署者删除 D1 对应行）。</li></ul>
+<h2>重新部署（你自己的 Cloudflare 账号）</h2>
+<pre><code>npm i
+npx wrangler d1 create lynk-checkin-db          # 把输出的 id 填进 wrangler.toml
+npx wrangler d1 execute lynk-checkin-db --file=./schema.sql --remote
+npx wrangler secret put ADMIN_KEY               # 自己定一个口令
+npx wrangler secret put ENC_KEY                 # 32 字节随机 base64：openssl rand -base64 32
+npx wrangler deploy</code></pre>
+<p>可选环境变量（<code>wrangler.toml</code> 的 <code>[vars]</code> 或 Secret）：</p>
+<ul><li><code>AUTO_SHARE_DEFAULT</code>：<code>&quot;0&quot;</code> / <code>&quot;1&quot;</code>，首次打开页面的自动分享默认值</li><li><code>LYNK_NATIVE_KEY</code> / <code>LYNK_NATIVE_SECRET</code>：如果社区发现原生 key 轮换，可以在这里覆盖，不用改代码</li></ul>
+<h2>代码结构</h2>
+<pre><code>wrangler.toml     Workers/D1/Cron 配置
+schema.sql        D1 四张表：creds / logs / snapshots / settings
+src/lynk.js       协议层：纯 JS MD5、HMAC/SHA-256、H5/原生/场景签名、refresh、状态读取、签到、分享
+src/index.js      路由、口令鉴权、AES-GCM 凭证加密、scheduled() 定时任务、日志
+src/ui.js         单页前端 + manifest + service worker + 图标（内嵌）</code></pre>
+<h2>已知风险</h2>
+<ul><li>非官方自动化可能触发风控（滑块、限签、清积分）；工具只做最小动作：每天签到 1 次、分享 1 次，不评论、不领券、不碰车控。</li><li>领克用户协议对自动化有限制，后果自负。</li><li>原生 key 可能随 App 版本轮换；工具内置的 key 在 2026-12-26 实测仍被网关接受（无 token 探针返回「用户未登录」而非 401/403）。若失效，需要换 key 并更新 <code>LYNK_NATIVE_KEY</code> / <code>LYNK_NATIVE_SECRET</code>。</li><li>尚未用真实账号 token 端到端验证签到写接口（等首轮凭证填入后验证）。</li><li>不要把手里的 token 或访问口令发给别人 / 第三方「代签」服务。</li></ul>
+</main>
+<footer>
+  本页由 <code>README.md</code> 生成，与私有仓库中的说明保持同步。文档不含任何口令、token 或密钥。
+</footer>
+</body>
+</html>
